@@ -7,7 +7,7 @@ public class SecondLargestFromArray {
         int arr[]={10,20,65,34,90,1000};
         Arrays.sort(arr);
         System.out.println(Arrays.toString(arr));
-        System.out.println(arr[arr.length-3]);  //arr[3]
+        System.out.println(arr[arr.length-2]);  //arr[4] from sorted array size is 6
 
     }
 }

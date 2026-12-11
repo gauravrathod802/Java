@@ -7,7 +7,7 @@ public class NoOfEvenDigitInArray {
         int arr[]={1,7,9,456,9};
         System.out.println(findNumber(arr));
 
-    }
+        }
     static int findNumber(int[] nums){
         int count=0;
         for(int num:nums){
