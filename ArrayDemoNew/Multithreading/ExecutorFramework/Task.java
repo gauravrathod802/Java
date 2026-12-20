@@ -1,5 +1,9 @@
 package ArrayDemoNew.Multithreading.ExecutorFramework;
 
+//import jdk.nashorn.api.tree.ForInLoopTree;
+
+import java.sql.SQLOutput;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -16,5 +20,25 @@ public class Task {
             });
         }
         executorService.shutdown();
+
+
+        try{
+            Thread.sleep(2000);
+            System.out.println("------------Second executor service----------");
+        }catch(InterruptedException e){
+
+        }
+
+
+        ExecutorService executorService1 = Executors.newFixedThreadPool(5);
+
+        for (int i = 0; i < 6; i++) {
+            int taskId1 = i;
+
+            executorService1.execute(()->{
+                System.out.println("2  Task "+ taskId1 + " is performed by "+ Thread.currentThread().getName());
+            });
+        }
+        executorService1.shutdown();
     }
 }
