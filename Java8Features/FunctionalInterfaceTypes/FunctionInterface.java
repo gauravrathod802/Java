@@ -11,11 +11,11 @@ import java.util.function.*;
 public class FunctionInterface {
     static void main(String[] args) {
 
-        //It takes two input and provides apply method to perform action based on it. It transforms a value
+        //It has one input type and one return type, output apply method to perform action based on it. It transforms a value(first parameter is i/p and second o/p)
         Function<Integer, Integer> func = x-> x*x;
         System.out.println(func.apply(4));
 
-        //It return the boolean(true or false based on the condition takes T type). It test a value
+        //It returns the boolean(true or false based on the condition takes T type). It tests a value with one input
         Predicate<Integer>  pred = x->(x%2==0);
         System.out.println(pred.test(4));
 
@@ -23,7 +23,7 @@ public class FunctionInterface {
         Consumer<Integer> con = x -> System.out.println(x);
         con.accept(10);
 
-        //It supplies something.  It supplies a value
+        //It supplies something.  It supplies a value with no input
         Supplier<Double> randomValue = () -> Math.random();
         System.out.println(randomValue.get());
 
