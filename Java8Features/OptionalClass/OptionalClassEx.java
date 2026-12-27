@@ -17,10 +17,17 @@ public class OptionalClassEx {
             System.out.println(name2.get());  // it will not give any exception
         }
 
-        System.out.println(name2.orElse("It is having null value"));
-        System.out.println(name2.orElseGet(()-> "unknown"));
-        name2.ifPresentOrElse(System.out::println, ()->System.out.println("It is having null value"));
-        System.out.println(name2.orElseThrow());
+//        System.out.println(name2.orElse("It is having null value"));
+//        System.out.println(name2.orElseGet(()-> "unknown"));
+//        name2.ifPresentOrElse(System.out::println, ()->System.out.println("It is having null value"));
+//        System.out.println(name2.orElseThrow());
+
+       // optional using map
+       Optional<String> name3 = Optional.of("Gaurav");
+
+       name3.map(x->x.length())
+               .filter(len -> len > 5)
+               .ifPresent(System.out::println);
 
     }
     static Optional<String> getName(){
@@ -31,7 +38,8 @@ public class OptionalClassEx {
 
 /*
 
-1 .Optional class is wrapper to object to prevent from NullPointerException
+1 .Optional class is wrapper to object to prevent from NullPointerException use it only when you're not sure that datatype or method
+    will be not null
 2 .It wraps the object on the top of it e.g. String
 3. name.ifPresent() is a function in optional class to check whether string is null or not if the string is null then it will not print anything
     if present then it will print the value.
@@ -45,4 +53,7 @@ public class OptionalClassEx {
     if the value is present it will not print other part
 9. orElseThrow will explicitly throw exception noSuchElementException
 10. ifPresentOrElse(sout, ()->sout) takes a supplier as second parameter
+11. The main difference between Optional and Stream is it works on single or no value/empty string/value object and stream
+    work on multiple string/value object
+12. Optional = mini Stream()
 */

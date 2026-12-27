@@ -26,3 +26,5 @@ public class ToMapTerminalOperation {
 
     }
 }
+
+//flatMap flattens the multidimensional into one dimensional
