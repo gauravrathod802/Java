@@ -5,7 +5,7 @@ public class MultiThreadingUsingRunnable implements Runnable{
         for (int i = 1; i < 4; i++) {
             System.out.println(i+" runnable thread");
             try{
-                Thread.sleep(3000);
+                Thread.sleep(300);
             }catch (Exception e){
                 System.out.println(e.getMessage());
             }

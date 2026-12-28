@@ -15,7 +15,7 @@ public class RunnableCallable {
 //                System.out.println("e.getMessage()");
 //            }
 
-//        here we have created callable interface lambda which executes a task and it can get caught with Future
+//        here we have created callable interface lambda which executes a task, and it can get caught with Future
         try{
             Future<Integer> future = service.submit(()->{
                 return 10/0;
